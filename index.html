@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ruang Refleksi & Ketenangan Batin Ibu 🌸</title>
+  <style>
+    :root {
+      --primary: #1e7c71;
+      --primary-dark: #155e55;
+      --primary-light: #e5f6f3;
+      --coral: #e86f5c;
+      --coral-light: #fff0ed;
+      --sunny: #f3a83b;
+      --sunny-light: #fff8e8;
+      --lavender: #7c69b5;
+      --lavender-light: #f3f0fa;
+      --text-main: #2b3438;
+      --text-muted: #5f6c72;
+      --border: #e5dfd9;
+      --danger: #d64545;
+      --danger-light: #fff1f1;
+      --warning: #c97316;
+      --warning-light: #fff7eb;
+      --success: #1f8a65;
+      --success-light: #e8f8f1;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 28px rgba(232, 111, 92, 0.08), 0 4px 12px rgba(30, 124, 113, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(145deg, #fff3ef 0%, #fff9eb 45%, #eaf8f5 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.58;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Dekorasi lingkaran pastel lembut di latar belakang */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      right: -90px;
+      background: radial-gradient(circle, rgba(243, 168, 59, 0.18) 0%, rgba(255, 243, 239, 0) 70%);
+    }
+
+    body::after {
+      width: 380px;
+      height: 380px;
+      bottom: -110px;
+      left: -110px;
+      background: radial-gradient(circle, rgba(30, 124, 113, 0.14) 0%, rgba(234, 248, 245, 0) 70%);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 630px;
+      padding: 18px 16px 44px;
+      flex: 1;
+    }
+
+    /* Header */
+    .top-bar {
+      text-align: center;
+      padding: 12px 10px 18px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, var(--coral-light), var(--sunny-light));
+      color: #b84a39;
+      border: 1px solid #f7d5cd;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(232, 111, 92, 0.08);
+    }
+
+    .top-bar h1 {
+      margin: 0;
+      font-size: 22px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      line-height: 1.32;
+    }
+
+    .top-bar p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Progress Bar */
+    .progress-wrapper {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid #f3dfd9;
+      display: none;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-percent-badge {
+      background: var(--sunny-light);
+      color: #a86812;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid #f5dfa8;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #f4ebe8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--coral) 0%, var(--sunny) 52%, var(--primary) 100%);
+      width: 0%;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 999px;
+    }
+
+    /* Cards */
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid #f2e4df;
+      margin-bottom: 16px;
+      animation: fadeIn 0.32s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.35s ease;
+    }
+
+    .welcome-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hero-emoji {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffe7e1, #fff3d6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(232, 111, 92, 0.14);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .empathy-note {
+      background: linear-gradient(135deg, var(--sunny-light), #fff5ee);
+      border-left: 4px solid var(--sunny);
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: #5a411a;
+      margin-bottom: 18px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 460px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .field-group input,
+    .field-group select {
+      padding: 11px 13px;
+      border: 1.5px solid #e2d8d3;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      color: var(--text-main);
+      background: #fffdfb;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 124, 113, 0.12);
+    }
+
+    .consent-box {
+      background: var(--primary-light);
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      margin-top: 8px;
+      border: 1.5px solid #c3e6df;
+      transition: all 0.2s;
+    }
+
+    .consent-box.error {
+      border-color: var(--danger);
+      background: var(--danger-light);
+    }
+
+    .consent-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .consent-box span {
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    /* Section Banner inside Questions */
+    .step-banner {
+      background: linear-gradient(135deg, #ffffff, #fff6f3);
+      border: 1.5px solid #f4dcd5;
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #6b3b32;
+      font-weight: 600;
+    }
+
+    .step-banner-emoji {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Question Items */
+    .question-card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: var(--radius-lg);
+      padding: 19px 18px 17px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid #efe3de;
+      margin-bottom: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .question-card.answered {
+      border-color: #bfe3dc;
+    }
+
+    .question-card.unanswered {
+      border-color: var(--danger);
+      background-color: #fff9f9;
+    }
+
+    .q-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .q-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--coral);
+      background: var(--coral-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .q-done-check {
+      font-size: 13px;
+      color: var(--success);
+      font-weight: 700;
+      display: none;
+    }
+
+    .question-card.answered .q-done-check {
+      display: inline-block;
+    }
+
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 6px 0 15px;
+      line-height: 1.5;
+    }
+
+    .options-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .options-stack {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e6ddd9;
+      border-radius: var(--radius-md);
+      background: #fffdfb;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover {
+      border-color: #9ed2ca;
+      background: #f3fbf9;
+      transform: translateY(-1px);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #e5f6f3, #f1fbf9);
+      color: var(--primary-dark);
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(30, 124, 113, 0.12);
+    }
+
+    .option-emoji {
+      font-size: 20px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .option-btn.selected .option-emoji {
+      transform: scale(1.18);
+    }
+
+    /* Navigation Buttons */
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #269487);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(30, 124, 113, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: #f2eae6;
+      color: var(--text-main);
+      flex: 0.55;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e6dcd7;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      border: 1.5px solid var(--primary);
+      color: var(--primary-dark);
+      font-size: 13.5px;
+      padding: 11px 14px;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-light);
+    }
+
+    .error-banner {
+      display: none;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1.5px solid #f5c2c2;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    /* Completion Screen */
+    .thank-you-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe7e1, #e5f6f3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      margin: 0 auto 14px;
+      box-shadow: 0 4px 14px rgba(30, 124, 113, 0.14);
+    }
+
+    .grounding-box {
+      background: linear-gradient(135deg, #f0faf7, #fff8eb);
+      border-radius: var(--radius-md);
+      padding: 16px 17px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--text-main);
+      border: 1.5px solid #cde8e2;
+    }
+
+    .assessor-gate {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1.5px dashed #e2d8d3;
+      text-align: center;
+    }
+
+    /* PIN Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 42, 40, 0.52);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+      border: 1.5px solid #e6deda;
+      text-align: center;
+    }
+
+    .modal-lock-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 12px;
+    }
+
+    .pin-input-wrap {
+      position: relative;
+      margin: 14px 0 8px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 13px 44px 13px 16px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-align: center;
+      border: 2px solid #d5ceca;
+      border-radius: var(--radius-md);
+      outline: none;
+      color: var(--primary-dark);
+      background: #fcfbfa;
+      transition: border-color 0.2s;
+    }
+
+    .pin-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 124, 113, 0.14);
+    }
+
+    .pin-input.error {
+      border-color: var(--danger);
+      background: var(--danger-light);
+    }
+
+    .pin-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 4px;
+    }
+
+    .pin-error-text {
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 600;
+      min-height: 18px;
+      margin: 4px 0 10px;
+    }
+
+    /* Assessor Dashboard */
+    .assessor-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .assessor-header h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #ffebc2;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .dim-card {
+      border: 1.5px solid #e9e2dd;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fffdfb;
+    }
+
+    .dim-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .dim-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--primary-dark);
+    }
+
+    .score-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-low {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .status-mid {
+      background: var(--warning-light);
+      color: var(--warning);
+    }
+
+    .status-high {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .dim-bar-track {
+      height: 8px;
+      background: #ece6e2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .dim-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .dim-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .probe-item {
+      border-left: 4px solid var(--danger);
+      background: var(--danger-light);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+
+    .probe-item.strength {
+      border-left-color: var(--success);
+      background: var(--success-light);
+    }
+
+    .probe-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .probe-item .probe-tag { color: var(--danger); }
+    .probe-item.strength .probe-tag { color: var(--success); }
+
+    .probe-q {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--text-main);
+    }
+
+    .probe-ans {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 480px) {
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .change-pin-panel {
+      margin-top: 14px;
+      padding: 14px;
+      background: #f6faf9;
+      border: 1.5px solid #cde5df;
+      border-radius: var(--radius-md);
+    }
+
+    .change-pin-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .change-pin-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd8d4;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 1100;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      body::before, body::after { display: none; }
+      .app-container { max-width: 100%; padding: 0; }
+      .no-print { display: none !important; }
+      .card, .dim-card, .probe-item { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Top Header -->
+    <div class="top-bar">
+      <span class="badge-pill">🌸 Ruang Refleksi & Ketenangan Batin Ibu</span>
+      <h1>Lembar Refleksi Peran & Kesejahteraan Diri</h1>
+      <p>Isilah dengan santai, jujur, dan nyaman sesuai kondisi Bunda/Ibu akhir-akhir ini ✨</p>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-wrapper" id="progressWrapper">
+      <div class="progress-header">
+        <span id="progressStepText">🌷 Bagian 1 dari 4</span>
+        <span class="progress-percent-badge" id="progressPercentText">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 0: Intro & Informed Consent -->
+    <div id="screenIntro" class="card">
+      <div class="welcome-hero">
+        <div class="hero-emoji">💐</div>
+        <div>
+          <h2 class="section-title">Assalamu'alaikum & Selamat Datang</h2>
+          <p class="section-subtitle">Terima kasih sudah meluangkan waktu sejenak untuk diri sendiri</p>
+        </div>
+      </div>
+
+      <div class="empathy-note">
+        <strong>💛 Catatan Hangat untuk Ibu:</strong> Tidak ada jawaban yang benar atau salah dalam lembar ini. Setiap pernyataan hadir untuk memahami isi hati dan pengalaman Ibu secara utuh tanpa penghakiman. Seluruh data dijaga kerahasiaannya.
+      </div>
+
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="subjectCode">Inisial / Kode Subjek *</label>
+          <input type="text" id="subjectCode" placeholder="Contoh: Ny. R" value="Ny. R" />
+        </div>
+        <div class="field-group">
+          <label for="sessionNum">Sesi Pertemuan</label>
+          <select id="sessionNum">
+            <option value="Sesi 1">Sesi 1</option>
+            <option value="Sesi 2">Sesi 2</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="subjectAge">Usia Ibu (Opsional)</label>
+          <input type="text" id="subjectAge" placeholder="Contoh: 28 tahun" />
+        </div>
+        <div class="field-group">
+          <label for="childAge">Usia Anak (Opsional)</label>
+          <input type="text" id="childAge" placeholder="Contoh: 2 thn & 6 thn" />
+        </div>
+      </div>
+
+      <label class="consent-box" id="consentBox">
+        <input type="checkbox" id="consentCheck" />
+        <span>
+          <strong>🤝 Persetujuan Partisipasi:</strong> Saya memahami tujuan asesmen ini, mengetahui bahwa data saya dijaga kerahasiaannya, dan bersedia mengisi pernyataan berikut secara sukarela.
+        </span>
+      </label>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary" onclick="startQuestionnaire()">Mulai Pengisian ✨ &rarr;</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 1..4: Questions Container -->
+    <div id="screenQuestions" class="hidden">
+      <div class="step-banner" id="stepBanner">
+        <span class="step-banner-emoji" id="stepBannerEmoji">🌸</span>
+        <span id="stepBannerText">Mari kenali dan hargai langkah-langkah kecil yang sudah Ibu jalani.</span>
+      </div>
+      <div class="error-banner" id="errorBanner">
+        🙏 Mohon pilih salah satu ekspresi jawaban pada seluruh pernyataan di halaman ini ya, Bu.
+      </div>
+      <div id="questionsContainer"></div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary" id="btnPrev" onclick="prevStep()">&larr; Kembali</button>
+        <button type="button" class="btn btn-primary" id="btnNext" onclick="nextStep()">Lanjut &rarr;</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: Thank You & Grounding -->
+    <div id="screenDone" class="card hidden" style="text-align: center;">
+      <div class="thank-you-icon">🌷</div>
+      <h2 class="section-title" style="font-size: 20px;">Terima Kasih Banyak Atas Keterbukaan Ibu 💖</h2>
+      <p style="color: var(--text-muted); font-size: 14.5px; margin-bottom: 12px;">
+        Jawaban Ibu telah tersimpan dengan aman. Kejujuran dalam mengenali perasaan sendiri adalah bentuk kasih sayang terbaik untuk diri Ibu.
+      </p>
+
+      <div class="grounding-box" style="text-align: left;">
+        <strong>🌿 Jeda Napas Sejenak:</strong><br />
+        Tarik napas perlahan melalui hidung selama 4 detik, tahan sejenak, lalu embuskan perlahan lewat mulut. Ibu sudah berjuang hebat, dan Ibu tidak harus memikul semuanya sendirian hari ini.
+      </div>
+
+      <p style="font-size: 13.5px; color: var(--primary-dark); font-weight: 700;">
+        Silakan kembalikan perangkat ini kepada pendamping / asesor untuk melanjutkan obrolan hangat kita 🤝
+      </p>
+
+      <div class="assessor-gate no-print">
+        <button type="button" class="btn btn-outline" onclick="promptAssessorPin()">
+          🔒 Buka Ringkasan Hasil (Khusus Asesor)
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: Assessor Dashboard -->
+    <div id="screenAssessor" class="hidden">
+      <div class="assessor-header">
+        <h2>📊 Ringkasan Skor & Panduan Klarifikasi Asesor</h2>
+        <div class="meta-pills" id="assessorMeta"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="margin-bottom: 6px;">1. Profil Skor per Dimensi (Skala Penyesuaian 4–16)</h3>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 0; margin-bottom: 14px;">
+          *Butir negatif (reverse items) telah dikonversi otomatis. Skor lebih tinggi menunjukkan ketahanan/kesiapan yang lebih adaptif.
+        </p>
+        <div id="dimensionResults"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="margin-bottom: 6px;">2. Prioritas Klarifikasi (Butir Skor Ekstrem)</h3>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 0; margin-bottom: 14px;">
+          Gunakan butir-butir berikut sebagai jembatan pertanyaan klarifikasi singkat sebelum masuk ke wawancara semiterstruktur:
+        </p>
+        <div id="probeResults"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="margin-bottom: 8px;">3. Rincian Jawaban Seluruh Butir</h3>
+        <div id="allItemsTable" style="font-size: 13px;"></div>
+
+        <div class="action-grid no-print">
+          <button type="button" class="btn btn-primary" onclick="copySummaryToClipboard()">
+            📋 Salin Ringkasan Laporan
+          </button>
+          <button type="button" class="btn btn-outline" onclick="downloadTxtReport()">
+            💾 Unduh File Ringkasan (.txt)
+          </button>
+          <button type="button" class="btn btn-outline" onclick="window.print()">
+            🖨️ Cetak / Simpan PDF
+          </button>
+          <button type="button" class="btn btn-outline" onclick="toggleChangePinPanel()">
+            🔑 Ubah PIN Asesor
+          </button>
+        </div>
+
+        <div id="changePinPanel" class="change-pin-panel hidden no-print">
+          <div style="font-size: 13px; font-weight: 700; color: var(--primary-dark);">
+            Atur PIN Baru (4–6 digit angka)
+          </div>
+          <div class="change-pin-row">
+            <input type="password" id="newPinInput" inputmode="numeric" maxlength="6" placeholder="PIN Baru" />
+            <button type="button" class="btn btn-primary" style="flex: 0.6; padding: 10px 14px; font-size: 13.5px;" onclick="saveNewAssessorPin()">
+              Simpan PIN
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-actions no-print" style="margin-top: 12px;">
+          <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="backToThankYou()">
+            🔒 Kunci & Tutup Panel Asesor
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Verifikasi PIN Asesor -->
+  <div id="pinModal" class="modal-backdrop hidden no-print" onclick="handleBackdropClick(event)">
+    <div class="modal-card" id="pinModalCard">
+      <div class="modal-lock-icon">🔐</div>
+      <h3 class="section-title" style="font-size: 18px;">Verifikasi Akses Asesor</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin: 6px 0 0;">
+        Masukkan PIN khusus asesor untuk melihat hasil skoring dan panduan klarifikasi.
+      </p>
+
+      <div class="pin-input-wrap">
+        <input
+          type="password"
+          id="pinInput"
+          class="pin-input"
+          inputmode="numeric"
+          maxlength="6"
+          autocomplete="off"
+          placeholder="••••"
+          onkeydown="handlePinKeydown(event)"
+        />
+        <button type="button" class="pin-toggle-btn" id="pinToggleBtn" onclick="togglePinVisibility()" title="Tampilkan/Sembunyikan PIN">
+          👁️
+        </button>
+      </div>
+
+      <div class="pin-error-text" id="pinErrorText"></div>
+
+      <div class="nav-actions" style="margin-top: 6px;">
+        <button type="button" class="btn btn-secondary" onclick="closePinModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="verifyAssessorPin()">Buka Hasil</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg">Ringkasan berhasil disalin!</div>
+
+  <script>
+    // Default PIN Asesor: 2026 (dapat diubah dari dalam panel asesor)
+    const DEFAULT_ASSESSOR_PIN = "2026";
+    const PIN_STORAGE_KEY = "asesmen_ibu_assessor_pin_v1";
+    let sessionCustomPin = null;
+
+    function getActivePin() {
+      if (sessionCustomPin) return sessionCustomPin;
+      try {
+        const stored = localStorage.getItem(PIN_STORAGE_KEY);
+        if (stored && /^\d{4,6}$/.test(stored)) {
+          return stored;
+        }
+      } catch (e) {
+        // Fallback jika localStorage dibatasi pada file lokal
+      }
+      return DEFAULT_ASSESSOR_PIN;
+    }
+
+    function setActivePin(newPin) {
+      sessionCustomPin = newPin;
+      try {
+        localStorage.setItem(PIN_STORAGE_KEY, newPin);
+      } catch (e) {
+        // Tetap tersimpan di memori selama tab aktif
+      }
+    }
+
+    const DIMENSIONS = [
+      { id: 1, name: "Keterhubungan & Penerimaan Diri" },
+      { id: 2, name: "Pemaknaan Nilai Keislaman & Spiritualitas" },
+      { id: 3, name: "Relasi & Ruang Aman Sosial" },
+      { id: 4, name: "Dampak Fungsional & Kesiapan Pemulihan" }
+    ];
+
+    const STEP_BANNERS = [
+      { emoji: "🌸", text: "Bagian 1: Mari kenali dan hargai langkah-langkah kecil yang sudah Ibu jalani." },
+      { emoji: "🤲", text: "Bagian 2: Tentang ketenangan batin, doa, dan pemaknaan peran di hadapan Allah SWT." },
+      { emoji: "🌷", text: "Bagian 3: Tentang ruang cerita yang aman dan dukungan dari orang-orang terdekat." },
+      { emoji: "☀️", text: "Bagian 4: Tentang energi keseharian dan langkah kecil yang ingin ditata bersama." }
+    ];
+
+    // reverse: true means STS=4, TS=3, S=2, SS=1
+    const QUESTIONS = [
+      // Dimensi 1
+      { id: 1, dim: 1, reverse: false, text: "Saya mampu menerima keterbatasan dan kekurangan diri sebagai seorang ibu tanpa menyalahkan diri secara berlebihan." },
+      { id: 2, dim: 1, reverse: true,  text: "Saya sering merasa tidak cukup baik ketika membandingkan diri atau pola asuh saya dengan ibu-ibu lain." },
+      { id: 3, dim: 1, reverse: false, text: "Saya dapat mengenali dan menghargai usaha-usaha kecil yang telah saya lakukan dalam mengurus keluarga sehari-hari." },
+      { id: 4, dim: 1, reverse: true,  text: "Saya merasa kehilangan ruang untuk diri sendiri karena terus berusaha memenuhi ekspektasi orang lain." },
+      // Dimensi 2
+      { id: 5, dim: 2, reverse: false, text: "Saya meyakini bahwa rasa lelah dan tantangan dalam merawat anak bernilai ibadah di sisi Allah SWT." },
+      { id: 6, dim: 2, reverse: false, text: "Ibadah dan doa menjadi sumber ketenangan utama bagi saya saat menghadapi tekanan batin." },
+      { id: 7, dim: 2, reverse: true,  text: "Saya masih sering merasa terbebani oleh penilaian atau pujian manusia dibandingkan fokus mengharap ridha Allah SWT." },
+      { id: 8, dim: 2, reverse: false, text: "Saya mampu memaknai ujian dalam peran rumah tangga sebagai bagian dari kasih sayang dan pendewasaan diri dari Allah SWT." },
+      // Dimensi 3
+      { id: 9, dim: 3, reverse: false, text: "Saya memiliki minimal satu orang terdekat (pasangan, keluarga, atau sahabat) tempat saya bercerita secara jujur tanpa takut dihakimi." },
+      { id: 10, dim: 3, reverse: true, text: "Saya merasa harus selalu terlihat kuat dan baik-baik saja di hadapan lingkungan sekitar." },
+      { id: 11, dim: 3, reverse: false, text: "Komunikasi di dalam rumah tangga memberi ruang yang aman bagi saya untuk menyampaikan rasa lelah atau kebutuhan pribadi." },
+      { id: 12, dim: 3, reverse: true, text: "Komentar orang sekitar mengenai pengasuhan anak atau kondisi rumah tangga sering membuat saya merasa tertekan." },
+      // Dimensi 4
+      { id: 13, dim: 4, reverse: true, text: "Beban pikiran atau emosi yang saya rasakan akhir-akhir ini mulai mengganggu kualitas tidur, pola makan, atau energi fisik saya." },
+      { id: 14, dim: 4, reverse: false, text: "Saya masih mampu menjalankan tanggung jawab utama pengasuhan anak usia 1–10 tahun secara aman dan terarah." },
+      { id: 15, dim: 4, reverse: false, text: "Saya memiliki keinginan dan kesiapan untuk mulai menata ulang rutinitas serta mengelola emosi dengan lebih sehat." },
+      { id: 16, dim: 4, reverse: false, text: "Saya terbuka untuk menerima dukungan dan menerapkan langkah pemulihan yang disepakati bersama." }
+    ];
+
+    const SCALE_LABELS = [
+      { val: 1, short: "STS", emoji: "🙁", label: "Sangat Tidak Sesuai" },
+      { val: 2, short: "TS",  emoji: "😐", label: "Tidak Sesuai" },
+      { val: 3, short: "S",   emoji: "🙂", label: "Sesuai" },
+      { val: 4, short: "SS",  emoji: "😊", label: "Sangat Sesuai" }
+    ];
+
+    let currentStep = 0;
+    const answers = {};
+    let generatedReportText = "";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 2700);
+    }
+
+    function startQuestionnaire() {
+      const codeInput = document.getElementById("subjectCode");
+      const consentCheck = document.getElementById("consentCheck");
+      const consentBox = document.getElementById("consentBox");
+
+      if (!codeInput.value.trim()) {
+        codeInput.focus();
+        showToast("Mohon isi inisial atau kode subjek terlebih dahulu ya, Bu.");
+        return;
+      }
+
+      if (!consentCheck.checked) {
+        consentBox.classList.add("error");
+        showToast("Mohon centang persetujuan partisipasi terlebih dahulu ya, Bu.");
+        return;
+      }
+
+      consentBox.classList.remove("error");
+      document.getElementById("screenIntro").classList.add("hidden");
+      document.getElementById("screenQuestions").classList.remove("hidden");
+      document.getElementById("progressWrapper").style.display = "block";
+      currentStep = 0;
+      renderStep();
+    }
+
+    function renderStep() {
+      const container = document.getElementById("questionsContainer");
+      const errorBanner = document.getElementById("errorBanner");
+      errorBanner.style.display = "none";
+
+      const startIdx = currentStep * 4;
+      const stepQuestions = QUESTIONS.slice(startIdx, startIdx + 4);
+
+      const bannerInfo = STEP_BANNERS[currentStep];
+      document.getElementById("stepBannerEmoji").textContent = bannerInfo.emoji;
+      document.getElementById("stepBannerText").textContent = bannerInfo.text;
+
+      const stepNum = currentStep + 1;
+      const pct = stepNum * 25;
+      document.getElementById("progressStepText").textContent = `${bannerInfo.emoji} Bagian ${stepNum} dari 4`;
+      document.getElementById("progressPercentText").textContent = `${pct}% Selesai`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      document.getElementById("btnPrev").style.visibility = currentStep === 0 ? "hidden" : "visible";
+      document.getElementById("btnNext").textContent = currentStep === 3 ? "Selesai & Simpan 🌸" : "Lanjut →";
+
+      container.innerHTML = stepQuestions.map((q) => {
+        const selectedVal = answers[q.id] || null;
+        const answeredClass = selectedVal ? "answered" : "";
+        const optionsHtml = SCALE_LABELS.map(opt => {
+          const isSelected = selectedVal === opt.val ? "selected" : "";
+          return `
+            <button type="button" class="option-btn ${isSelected}" onclick="selectOption(${q.id}, ${opt.val})">
+              <span class="option-emoji">${opt.emoji}</span>
+              <span>${opt.label}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="question-card ${answeredClass}" id="qCard_${q.id}">
+            <div class="q-header-row">
+              <span class="q-number">Pernyataan ${q.id} dari 16</span>
+              <span class="q-done-check">✓ Terisi</span>
+            </div>
+            <p class="q-text">${q.text}</p>
+            <div class="options-stack">
+              ${optionsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectOption(qId, val) {
+      answers[qId] = val;
+      const card = document.getElementById(`qCard_${qId}`);
+      if (card) {
+        card.classList.remove("unanswered");
+        card.classList.add("answered");
+        const buttons = card.querySelectorAll(".option-btn");
+        buttons.forEach((btn, idx) => {
+          if (SCALE_LABELS[idx].val === val) {
+            btn.classList.add("selected");
+          } else {
+            btn.classList.remove("selected");
+          }
+        });
+      }
+      document.getElementById("errorBanner").style.display = "none";
+    }
+
+    function nextStep() {
+      const startIdx = currentStep * 4;
+      const stepQuestions = QUESTIONS.slice(startIdx, startIdx + 4);
+      let allAnswered = true;
+      let firstUnanswered = null;
+
+      stepQuestions.forEach(q => {
+        const card = document.getElementById(`qCard_${q.id}`);
+        if (!answers[q.id]) {
+          allAnswered = false;
+          card.classList.add("unanswered");
+          if (!firstUnanswered) firstUnanswered = card;
+        } else {
+          card.classList.remove("unanswered");
+        }
+      });
+
+      if (!allAnswered) {
+        document.getElementById("errorBanner").style.display = "block";
+        if (firstUnanswered) {
+          firstUnanswered.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
+      if (currentStep < 3) {
+        currentStep++;
+        renderStep();
+      } else {
+        finishQuestionnaire();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+      }
+    }
+
+    function finishQuestionnaire() {
+      document.getElementById("screenQuestions").classList.add("hidden");
+      document.getElementById("progressWrapper").style.display = "none";
+      document.getElementById("screenDone").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* PIN Modal Functions */
+    function promptAssessorPin() {
+      const modal = document.getElementById("pinModal");
+      const input = document.getElementById("pinInput");
+      const err = document.getElementById("pinErrorText");
+      input.value = "";
+      input.type = "password";
+      input.classList.remove("error");
+      document.getElementById("pinToggleBtn").textContent = "👁️";
+      err.textContent = "";
+      modal.classList.remove("hidden");
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.add("hidden");
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === "pinModal") {
+        closePinModal();
+      }
+    }
+
+    function handlePinKeydown(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        verifyAssessorPin();
+      } else if (event.key === "Escape") {
+        closePinModal();
+      }
+    }
+
+    function togglePinVisibility() {
+      const input = document.getElementById("pinInput");
+      const btn = document.getElementById("pinToggleBtn");
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "🙈";
+      } else {
+        input.type = "password";
+        btn.textContent = "👁️";
+      }
+      input.focus();
+    }
+
+    function verifyAssessorPin() {
+      const input = document.getElementById("pinInput");
+      const err = document.getElementById("pinErrorText");
+      const modalCard = document.getElementById("pinModalCard");
+      const entered = input.value.trim();
+
+      if (entered === getActivePin()) {
+        closePinModal();
+        openAssessorDashboard();
+      } else {
+        input.classList.add("error");
+        err.textContent = "PIN tidak sesuai. Silakan coba lagi.";
+        input.value = "";
+        input.focus();
+        modalCard.classList.remove("shake");
+        void modalCard.offsetWidth;
+        modalCard.classList.add("shake");
+      }
+    }
+
+    function toggleChangePinPanel() {
+      const panel = document.getElementById("changePinPanel");
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) {
+        document.getElementById("newPinInput").focus();
+      }
+    }
+
+    function saveNewAssessorPin() {
+      const newInput = document.getElementById("newPinInput");
+      const val = newInput.value.trim();
+      if (!/^\d{4,6}$/.test(val)) {
+        showToast("PIN harus terdiri dari 4 hingga 6 digit angka.");
+        newInput.focus();
+        return;
+      }
+      setActivePin(val);
+      newInput.value = "";
+      document.getElementById("changePinPanel").classList.add("hidden");
+      showToast("PIN Asesor berhasil diperbarui!");
+    }
+
+    function getAdjustedScore(q, rawVal) {
+      return q.reverse ? (5 - rawVal) : rawVal;
+    }
+
+    function getRawLabel(rawVal) {
+      const found = SCALE_LABELS.find(s => s.val === rawVal);
+      return found ? `${found.emoji} ${found.label} (${found.short})` : "-";
+    }
+
+    function openAssessorDashboard() {
+      document.getElementById("screenDone").classList.add("hidden");
+      document.getElementById("screenAssessor").classList.remove("hidden");
+      document.getElementById("changePinPanel").classList.add("hidden");
+      buildAssessorAnalysis();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToThankYou() {
+      document.getElementById("screenAssessor").classList.add("hidden");
+      document.getElementById("screenDone").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildAssessorAnalysis() {
+      const code = document.getElementById("subjectCode").value.trim() || "Anonim";
+      const session = document.getElementById("sessionNum").value;
+      const age = document.getElementById("subjectAge").value.trim() || "-";
+      const childAge = document.getElementById("childAge").value.trim() || "-";
+      const nowStr = new Date().toLocaleDateString("id-ID", {
+        day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+
+      document.getElementById("assessorMeta").innerHTML = `
+        <span class="meta-pill">Subjek: <strong>${code}</strong></span>
+        <span class="meta-pill">${session}</span>
+        <span class="meta-pill">Usia: ${age}</span>
+        <span class="meta-pill">Anak: ${childAge}</span>
+        <span class="meta-pill">${nowStr}</span>
+      `;
+
+      let reportLines = [
+        "RINGKASAN HASIL KUESIONER ASESMEN TERSTRUKTUR",
+        `Inisial Subjek : ${code}`,
+        `Sesi           : ${session}`,
+        `Usia Subjek    : ${age}`,
+        `Usia Anak      : ${childAge}`,
+        `Waktu Pengisian: ${nowStr}`,
+        "------------------------------------------------------------",
+        "1. SKOR PER DIMENSI (Rentang 4 - 16):"
+      ];
+
+      const dimContainer = document.getElementById("dimensionResults");
+      dimContainer.innerHTML = DIMENSIONS.map(dim => {
+        const dimQs = QUESTIONS.filter(q => q.dim === dim.id);
+        let totalScore = 0;
+        dimQs.forEach(q => {
+          totalScore += getAdjustedScore(q, answers[q.id]);
+        });
+        const avg = (totalScore / dimQs.length).toFixed(2);
+        const pct = Math.round(((totalScore - 4) / 12) * 100);
+
+        let category = "";
+        let badgeClass = "";
+        let barColor = "";
+        if (totalScore <= 8) {
+          category = "Perlu Perhatian & Eksplorasi Mendalam";
+          badgeClass = "status-low";
+          barColor = "#d64545";
+        } else if (totalScore <= 12) {
+          category = "Cukup / Dinamis";
+          badgeClass = "status-mid";
+          barColor = "#c97316";
+        } else {
+          category = "Optimal / Sumber Daya Positif";
+          badgeClass = "status-high";
+          barColor = "#1f8a65";
+        }
+
+        reportLines.push(`- ${dim.name}: ${totalScore}/16 (Rata-rata: ${avg}) -> [${category}]`);
+
+        return `
+          <div class="dim-card">
+            <div class="dim-top">
+              <span class="dim-name">${dim.id}. ${dim.name}</span>
+              <span class="score-pill ${badgeClass}">${category}</span>
+            </div>
+            <div class="dim-bar-track">
+              <div class="dim-bar-fill" style="width: ${Math.max(pct, 6)}%; background-color: ${barColor};"></div>
+            </div>
+            <div class="dim-meta">
+              <span>Skor Total: <strong>${totalScore} / 16</strong></span>
+              <span>Rata-rata Butir: <strong>${avg} / 4.00</strong></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const scoredItems = QUESTIONS.map(q => {
+        const raw = answers[q.id];
+        const adj = getAdjustedScore(q, raw);
+        const dimObj = DIMENSIONS.find(d => d.id === q.dim);
+        return { ...q, raw, adj, dimName: dimObj.name };
+      });
+
+      const distressItems = scoredItems.filter(item => item.adj <= 2).sort((a, b) => a.adj - b.adj);
+      const strengthItems = scoredItems.filter(item => item.adj === 4);
+
+      const probeContainer = document.getElementById("probeResults");
+      let probeHtml = "";
+      reportLines.push("");
+      reportLines.push("2. BUTIR PRIORITAS KLARIFIKASI (SKOR EKSTREM):");
+
+      if (distressItems.length === 0) {
+        probeHtml += `<p style="font-size: 13.5px; color: var(--success); font-weight: 600;">Tidak ditemukan butir dengan skor kerentanan rendah (1–2). Semua indikator berada pada rentang cukup hingga optimal.</p>`;
+        reportLines.push("- Tidak ada butir kerentanan ekstrem (skor 1-2).");
+      } else {
+        distressItems.slice(0, 4).forEach(item => {
+          const levelLabel = item.adj === 1 ? "Prioritas Tinggi (Skor Sesuai = 1)" : "Perlu Klarifikasi (Skor Sesuai = 2)";
+          probeHtml += `
+            <div class="probe-item">
+              <span class="probe-tag">${levelLabel} &bull; ${item.dimName}</span>
+              <p class="probe-q">No. ${item.id}: "${item.text}"</p>
+              <p class="probe-ans">Jawaban Subjek: <strong>${getRawLabel(item.raw)}</strong> ${item.reverse ? "(Butir Negatif / Reverse)" : ""}</p>
+            </div>
+          `;
+          reportLines.push(`- [Kerentanan] No. ${item.id} (${item.dimName}): Jawaban "${getRawLabel(item.raw)}" -> "${item.text}"`);
+        });
+      }
+
+      if (strengthItems.length > 0) {
+        const topStrength = strengthItems[0];
+        probeHtml += `
+          <div class="probe-item strength">
+            <span class="probe-tag">Sumber Daya / Kekuatan Utama (Skor = 4) &bull; ${topStrength.dimName}</span>
+            <p class="probe-q">No. ${topStrength.id}: "${topStrength.text}"</p>
+            <p class="probe-ans">Jawaban Subjek: <strong>${getRawLabel(topStrength.raw)}</strong> &mdash; Dapat digunakan sebagai penguat (affirmation) selama sesi.</p>
+          </div>
+        `;
+        reportLines.push(`- [Kekuatan Utama] No. ${topStrength.id} (${topStrength.dimName}): Jawaban "${getRawLabel(topStrength.raw)}" -> "${topStrength.text}"`);
+      }
+
+      probeContainer.innerHTML = probeHtml;
+
+      reportLines.push("");
+      reportLines.push("3. RINCIAN JAWABAN SELURUH BUTIR:");
+      const allTable = document.getElementById("allItemsTable");
+      allTable.innerHTML = scoredItems.map(item => {
+        reportLines.push(`No. ${item.id} ${item.reverse ? "(R)" : "   "} | Raw: ${item.raw} (${getRawLabel(item.raw)}) | Skor Konversi: ${item.adj}/4`);
+        return `
+          <div style="padding: 9px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 12px; align-items: flex-start;">
+            <div>
+              <strong>${item.id}.</strong> ${item.text}
+              ${item.reverse ? '<span style="font-size:11px; color:#c97316; font-weight:700;"> [R]</span>' : ''}
+            </div>
+            <div style="text-align: right; white-space: nowrap; font-size: 12px;">
+              <span style="display:block; font-weight:700; color: var(--primary-dark);">${getRawLabel(item.raw)}</span>
+              <span style="color: var(--text-muted);">Skor: ${item.adj}/4</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      generatedReportText = reportLines.join("\n");
+    }
+
+    function fallbackCopyText(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Ringkasan laporan berhasil disalin!");
+      } catch (err) {
+        showToast("Silakan gunakan tombol Unduh File (.txt).");
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function copySummaryToClipboard() {
+      if (!generatedReportText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(generatedReportText).then(() => {
+          showToast("Ringkasan laporan berhasil disalin ke clipboard!");
+        }).catch(() => {
+          fallbackCopyText(generatedReportText);
+        });
+      } else {
+        fallbackCopyText(generatedReportText);
+      }
+    }
+
+    function downloadTxtReport() {
+      if (!generatedReportText) return;
+      const code = (document.getElementById("subjectCode").value.trim() || "Subjek").replace(/[^a-zA-Z0-9_-]/g, "_");
+      const blob = new Blob([generatedReportText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Hasil_Kuesioner_${code}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("File ringkasan (.txt) berhasil diunduh.");
+    }
+  </script>
+</body>
+</html>
